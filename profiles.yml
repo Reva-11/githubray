@@ -1,0 +1,7 @@
+finopsflow:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: C:/Users/Admin/finopsflow/data/warehouse/finops.duckdb
+      threads: 4
