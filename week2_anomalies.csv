@@ -1,0 +1,5 @@
+Day,ProviderName,BilledCost,Trailing14DayMean,Trailing14DayStdDev,Threshold,Interpretation
+2026-09-03,AWS,189.706520,157.16334,0.374922,158.288107,Statistical outlier; not a confirmed spend problem
+2026-09-29,Azure,206.210477,172.337523,10.431779,203.632859,Statistical outlier; not a confirmed spend problem
+2026-11-02,AWS,215.491559,169.413129,13.402507,209.620649,Statistical outlier; not a confirmed spend problem
+2026-11-03,Azure,249.122301,174.078336,18.285603,228.935146,Statistical outlier; not a confirmed spend problem

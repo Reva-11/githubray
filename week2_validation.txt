@@ -1,0 +1,12 @@
+FinOpsFlow Week 2 validation
+check|expected|actual|PASS/FAIL
+Billing row count|40000|40000|PASS
+Daily usage row count|90|90|PASS
+Duplicate ChargeId count|0|0|PASS
+AWS BilledCost|15637.79|15637.79|PASS
+Azure BilledCost|16296.08|16296.08|PASS
+Total BilledCost|31933.88|31933.88|PASS
+Correction rows|352|352|PASS
+Purchase rows|582|582|PASS
+Out-of-period rows|0|0|PASS
+Null BillingAccountId rows|not fabricated|20000|PASS

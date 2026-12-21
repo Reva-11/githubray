@@ -1,0 +1,13 @@
+Month,ProviderName,ServiceName,BilledCost,CostRank
+2026-11,AWS,AmazonEC2,2942.32,1
+2026-11,AWS,AmazonS3,736.02,2
+2026-11,AWS,AmazonRDS,701.01,3
+2026-11,AWS,AmazonCloudFront,496.12,4
+2026-11,AWS,AWSLambda,482.48,5
+2026-11,AWS,AmazonDynamoDB,239.67,6
+2026-11,Azure,Virtual Machines,3053.01,1
+2026-11,Azure,Storage,820.18,2
+2026-11,Azure,SQL Database,744.73,3
+2026-11,Azure,Bandwidth,489.83,4
+2026-11,Azure,Functions,488.00,5
+2026-11,Azure,Cosmos DB,232.84,6
