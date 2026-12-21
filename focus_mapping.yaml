@@ -1,0 +1,58 @@
+# FOCUS 1.2 mapping for the supplied close-to-FOCUS billing CSV.
+# Source fields with no supplied equivalent remain null in normalize.py.
+focus_version: "1.2"
+
+billing_period:
+  start: "2026-09-01"
+  end: "2026-11-30"
+
+columns:
+  ChargeId: ChargeId
+  ProviderName: ProviderName
+  BillingAccountId: BillingAccountId
+  SubAccountId: SubAccountId
+  SubAccountName: SubAccountName
+  ServiceName: ServiceName
+  ServiceCategory: ServiceCategory
+  ChargePeriodStart: ChargePeriodStart
+  ConsumedQuantity: ConsumedQuantity
+  BilledCost: BilledCost
+  EffectiveCost: EffectiveCost
+  BillingCurrency: BillingCurrency
+  ChargeCategory: ChargeCategory
+
+service_category_map:
+  Compute: Compute
+  Database: Databases
+  Storage: Storage
+  Network: Networking
+
+service_map:
+  AmazonEC2: Compute
+  AmazonRDS: Databases
+  AmazonS3: Storage
+  AWSLambda: Compute
+  AmazonDynamoDB: Databases
+  AmazonCloudFront: Networking
+  "Virtual Machines": Compute
+  "SQL Database": Databases
+  "Cosmos DB": Databases
+  Storage: Storage
+  Functions: Compute
+  Bandwidth: Networking
+
+allowed_charge_categories:
+  - Usage
+  - Purchase
+  - Tax
+  - Credit
+  - Adjustment
+
+allowed_charge_classes:
+  - Regular
+  - Correction
+
+allowed_providers:
+  - AWS
+  - Azure
+
