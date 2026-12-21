@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_focus_billing
+    columns:
+      - name: ChargeId
+        tests:
+          - not_null
+          - unique
+      - name: ProviderName
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["AWS", "Azure"]
+      - name: ChargeCategory
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Usage", "Purchase", "Tax", "Credit", "Adjustment"]
+
+  - name: fct_daily_cost_by_day_account_category
+    columns:
+      - name: Day
+        tests: [not_null]
+      - name: AccountKey
+        tests: [not_null]
+      - name: AccountSource
+        tests: [not_null]
+      - name: SubAccountId
+        tests: [not_null]
+      - name: ServiceCategory
+        tests: [not_null]
+      - name: BilledCost
+        tests: [not_null]
+      - name: EffectiveCost
+        tests: [not_null]
+
+  - name: dim_service
+    columns:
+      - name: ServiceName
+        tests: [not_null]
+      - name: ServiceCategory
+        tests: [not_null]
+
+  - name: fct_unit_economics
+    columns:
+      - name: Day
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_daily_usage')
+                field: UsageDate
