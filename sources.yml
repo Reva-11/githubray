@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: finops
+    tables:
+      - name: focus_billing
+      - name: daily_usage
