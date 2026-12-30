@@ -1,0 +1,23 @@
+services:
+  superset:
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Set SUPERSET_SECRET_KEY in superset/.env}
+      SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME:-admin}
+      SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-admin@example.com}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:?Set SUPERSET_ADMIN_PASSWORD in superset/.env}
+    ports:
+      - "8088:8088"
+    volumes:
+      - ../data/warehouse:/app/warehouse:ro
+      - superset_home:/app/superset_home
+    command:
+      - /bin/sh
+      - -c
+      - superset db upgrade && superset init && superset run --host=0.0.0.0 --port=8088
+
+volumes:
+  superset_home:
