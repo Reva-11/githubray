@@ -1,0 +1,5 @@
+FROM apache/superset:4.1.1
+
+USER root
+RUN pip install --no-cache-dir duckdb==2.0.1 duckdb-engine==0.17.0
+USER superset
